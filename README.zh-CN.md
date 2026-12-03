@@ -18,7 +18,7 @@
   <a href="#三条硬红线">三条硬红线</a> |
   <a href="#快速开始">快速开始</a> |
   <a href="#使用示例">使用示例</a> |
-  <a href="#能力边界">能力边界</a>
+  <a href="#能力边界数据与隐私">边界与隐私</a>
 </p>
 
 ## 解决什么问题
@@ -66,26 +66,26 @@
 
 ## 快速开始
 
-**前置条件**：任意包含高风险策略、状态机或协议代码的项目。路线 A 直接复用项目现有测试框架；路线 B 需要 Java 17+（Windows x64 无全局 Java 时可按 [references/toolchain-and-ci.md](./references/toolchain-and-ci.md) 自动拉取便携 JRE）与 `tla2tools.jar`。
+**前置条件**：任意包含高风险策略、状态机或协议代码的项目。**默认无需任何额外配置或 API Key。** 路线 A 直接复用项目现有测试框架；路线 B 需要 Java 17+（Windows x64 无全局 Java 时可按 [references/toolchain-and-ci.md](./references/toolchain-and-ci.md) 自动拉取便携 JRE）与 `tla2tools.jar`。
 
 ### 1. 安装 Skill
 
-克隆到项目 `.agents/skills/` 目录，或在 Antigravity 全局配置中挂载：
+**方式一：直接让 Agent 安装（推荐）**
+
+```text
+请帮我安装这个 Skill：https://github.com/Isaac-ingrid/otto-formal-verify
+```
+
+**方式二：命令行安装**（可选安装方式；仅 `npx` 本身依赖 Node.js，本 Skill 运行不依赖 Node.js）：
+
+```bash
+npx skills add Isaac-ingrid/otto-formal-verify
+```
+
+**方式三：手动克隆**到项目的 `.agents/skills/` 目录：
 
 ```bash
 git clone https://github.com/Isaac-ingrid/otto-formal-verify.git .agents/skills/otto-formal-verify
-```
-
-也可在 `~/.gemini/config/skills.json` 中挂载包含本目录的上级文件夹：
-
-```json
-{
-  "entries": [
-    {
-      "path": "/path/to/your/skills-parent-dir"
-    }
-  ]
-}
 ```
 
 ### 2. 对一个高风险模块做首次选型
@@ -125,8 +125,10 @@ poison-event（Exit 13）两个负向对照，并接上 SHA-256 工具链锁定�
 生成带运行前后输入 SHA-256（inputStable）的 receipt.json，并在失败时完整保留日志、状态 JSON 与 Trace。
 ```
 
-## 能力边界
+## 能力边界、数据与隐私
 
+- **无需密钥，默认离线无外传**：本 Skill 为纯设计方法论与模板，不会将仓库代码或日志发送到任何外部服务；仅当你选用路线 B 并主动执行 `setup-tla` 时，才会从 GitHub Releases 下载经 SHA-256 校验的开源工具（`tla2tools.jar` / 便携 JRE），模型检查本身完全离线执行。
+- **平台与宿主兼容**：宿主中立（不依赖子 Agent 或专属插件）；TLA+ 工具链与便携 JRE 结构已在 Windows 验证，macOS/Linux 使用标准 `JAVA_HOME`、待实机验证。
 - **不用于常规增删改查或日常代码审查**：日常提交与 PR 审查请交给配套技能 [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review)；仅当存在组合爆炸、并发恢复协议或高风险端到端验收需求时启用本 Skill。
 - **不宣称源码级数学精化证明**：有界模型检查用于尽早暴露协议设计缺陷，必须在 `formal/README.md` 写明有限界、弱公平性假设与未建模层。
 - **项目专属验证脚本留在目标仓库内**：本全局 Skill 提供通用方法论与模板；落地到具体项目后，请将项目专属的路由、Schema 和运行命令放进该仓库的 `.agents/skills/verify-<project>/SKILL.md` 随代码一起版本化。

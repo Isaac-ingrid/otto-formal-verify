@@ -18,7 +18,7 @@
   <a href="#non-negotiable-rules">Core Rules</a> |
   <a href="#quick-start">Quick Start</a> |
   <a href="#examples">Examples</a> |
-  <a href="#boundaries">Boundaries</a>
+  <a href="#boundaries-privacy--data">Boundaries &amp; Data</a>
 </p>
 
 ## Why It Exists
@@ -66,26 +66,26 @@ A valid Bounded TLA+ runner never treats a parser error, timeout, or green mutan
 
 ## Quick Start
 
-**Requirements:** Any repository with high-risk state, policy, or protocol code. Route A uses your existing test runner; Route B requires Java 17+ (or the portable Windows x64 JRE setup described in [references/toolchain-and-ci.md](./references/toolchain-and-ci.md)) and `tla2tools.jar`.
+**Requirements:** Any repository with high-risk state, policy, or protocol code. **No extra configuration or API keys are required.** Route A uses your existing test runner; Route B requires Java 17+ (or the portable Windows x64 JRE setup described in [references/toolchain-and-ci.md](./references/toolchain-and-ci.md)) and `tla2tools.jar`.
 
 ### 1. Install the skill
 
-Clone into `.agents/skills/` or mount a shared skills parent directory via `~/.gemini/config/skills.json`:
+**Option A — Ask your agent (easiest):**
+
+```text
+Please install this skill: https://github.com/Isaac-ingrid/otto-formal-verify
+```
+
+**Option B — Install via CLI** (optional installer; requires Node.js only for `npx`, not for running this skill):
+
+```bash
+npx skills add Isaac-ingrid/otto-formal-verify
+```
+
+**Option C — Manual clone** into your repository's `.agents/skills/` directory:
 
 ```bash
 git clone https://github.com/Isaac-ingrid/otto-formal-verify.git .agents/skills/otto-formal-verify
-```
-
-Or register in `~/.gemini/config/skills.json`:
-
-```json
-{
-  "entries": [
-    {
-      "path": "/path/to/your/skills-parent-dir"
-    }
-  ]
-}
 ```
 
 ### 2. Run your first route triage
@@ -125,8 +125,10 @@ Use otto-formal-verify (Route C) to wrap our checkout smoke flow in an isolated 
 Emit receipt.json with before/after SHA-256 input hashes (inputStable) and retain logs, state JSON, and traces on failure.
 ```
 
-## Boundaries
+## Boundaries, Privacy & Data
 
+- **No extra keys & offline-first execution:** This skill is pure design guidance and templates; it sends zero repository data to third-party services. Network access happens only if you adopt the optional Route B `setup-tla` script and explicitly run it to download SHA-256 verified open-source binaries (`tla2tools.jar` / Temurin JRE) from GitHub Releases; model checking itself runs offline.
+- **Platform & host compatibility:** Host-neutral (requires no subagents or proprietary tools). The TLA+ runner and portable JRE layout are verified on Windows; macOS and Linux rely on standard `JAVA_HOME` and are pending live verification.
 - **Not for routine CRUD or daily diff reviews:** Use [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review) for standard code review; invoke `otto-formal-verify` only when combinatorial policies, concurrency/recovery protocols, or high-stakes end-to-end proof justify dedicated verification.
 - **No refinement proofs claimed:** Finite TLC exploration catches protocol design flaws within bounded states and explicit fairness assumptions; it does not mathematically prove unbounded streams or arbitrary language-runtime interleavings.
 - **Project-specific skills stay in target repos:** Use this global skill to design verification harnesses, then place repo-specific runners (e.g., `.agents/skills/verify-<app>/SKILL.md`) inside each target repository so they version alongside its routes and schemas.
