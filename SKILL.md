@@ -1,7 +1,7 @@
 ---
 name: otto-formal-verify
 description: >-
-  为高风险状态机、多维策略判定、并发持久化协议或关键端到端链路设计验证体系：按场景选型 Sweep Grid 穷举、有界 TLA+ 双负向对照或隔离实证收据，建立 Model 与源码回归映射。加固并发、幂等重放、持久化顺序、崩溃恢复或复杂策略矩阵时使用；不用于常规增删改查或日常代码审查。
+  为高风险状态机、多维策略判定、并发/持久化协议或关键端到端链路设计并落地可验证的检查体系：按场景选型决策空间穷举（Sweep Grid）、有界 TLA+ 模型加负向对照（Negative Controls）或隔离实证证据链（Receipt），并建立 Model → Code → Regression 双向映射闭环。设计、重构或加固并发协议、幂等重放、持久化与 Ack 顺序、崩溃恢复、复杂策略矩阵，或希望消除假测试与不可复现验收时使用；不用于常规增删改查或日常代码审查（交给 otto-code-review）。
 license: MIT
 compatibility: >-
   纯方法论与模板 Skill，宿主中立（不依赖子 Agent 或特定品牌工具）；
