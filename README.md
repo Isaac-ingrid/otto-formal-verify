@@ -6,11 +6,11 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/hero-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/hero-light.svg">
-    <img src="./assets/readme/en/hero-light.svg" width="100%" alt="otto-formal-verify hero showing bounded TLA+ baseline plus mandatory safety and liveness negative controls and the counterexample-to-regression bridge">
+    <img src="./assets/readme/en/hero-light.svg" width="100%" alt="otto-formal-verify hero showing Prussian blueprint proof gate with baseline Exit 0, mandatory Safety Exit 12 and Liveness Exit 13 negative controls, and code regression anchors">
   </picture>
 </p>
 
-**`otto-formal-verify` is a verification-design skill for AI coding agents working on high-risk state machines, multi-dimensional policy engines, and concurrent persistence protocols.** Instead of reaching for TLA+ everywhere or settling for hand-picked unit tests, it routes each failure class to the lightest check that actually catches bugs—Decision-Space Sweep Grids, Bounded TLA+ models with mandatory negative controls, or tamper-evident isolated journeys—and anchors every property to real code regressions.
+**`otto-formal-verify` is a verification-design skill for AI coding agents handling high-risk state machines, policy matrices, and concurrent persistence protocols.** It routes each failure class to the lightest sufficient check—Sweep Grids, Bounded TLA+ with negative controls, or tamper-evident isolated receipts—anchored directly to real code regressions.
 
 <p align="center">
   <a href="#why-it-exists">Why It Exists</a> |
@@ -23,24 +23,46 @@
 
 ## Why It Exists
 
-High-risk state logic breaks in ways ordinary unit tests rarely see: a forgotten combination across four policy dimensions, an acknowledgment sent before a durable database write, an oversized payload causing an endless reconnect cycle, or a formal model that stays green only because its invariants were never exercised against a broken mutation.
+High-risk state logic fails in corners ordinary unit tests miss: one untested combination across four policy dimensions, an acknowledgment sent before durable storage flush, an oversized payload looping reconnects forever, or a formal model that stays green only because its invariants were never tested against a broken mutant.
 
-`otto-formal-verify` turns formal verification discipline into concrete, reusable engineering patterns:
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <strong>1. Match Rigor to Failure Mode</strong><br>
+      Use exhaustive <strong>Sweep Grids</strong> for single-step policies (zero model drift), <strong>Bounded TLA+</strong> for multi-step races, and <strong>Isolated Receipts</strong> for critical E2E flows.
+    </td>
+    <td width="50%" valign="top">
+      <strong>2. Mandatory Negative Controls</strong><br>
+      Every TLA+ model pairs its passing baseline (<code>Exit 0</code>) with at least two broken mutants that must fail with exact traces (<code>Exit 12</code> safety, <code>Exit 13</code> liveness).
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>3. Bidirectional Code Anchors</strong><br>
+      Every modeled action and invariant maps to real source functions and fault-injection tests so counterexamples become failing code tests before fixes land.
+    </td>
+    <td width="50%" valign="top">
+      <strong>4. Zero-Pollution Toolchain &amp; CI</strong><br>
+      Includes SHA-256 fail-closed pinning for <code>tla2tools.jar</code> and portable Windows x64 JRE caching under <code>.cache/verification/</code> plus path-filtered CI YAML.
+    </td>
+  </tr>
+</table>
 
-- **Match rigor to the failure mode:** Single-step policy matrices use an exhaustive **Sweep Grid** against real code (zero model drift); multi-step concurrency and crash recovery use **Bounded TLA+**; critical UI/API paths use **Isolated Journeys** with retained artifacts.
-- **Negative controls block "always-green" models:** Every TLA+ setup must pair its passing baseline (`Exit 0`, queue empty) with at least two deliberately mutated configs that fail with the exact expected exit codes and counterexample traces (safety violation `Exit 12`, liveness violation `Exit 13`).
-- **Bidirectional `Model -> Code -> Regression` anchors:** Every modeled action and invariant maps to concrete source functions and fault-injection tests, so a counterexample trace turns directly into a failing code regression before any fix lands.
-- **Zero-pollution toolchain blueprints:** Includes SHA-256 fail-closed pinning for `tla2tools.jar` and portable Windows x64 JRE caching under `.cache/verification/`, keeping global PATH untouched, plus path-filtered GitHub Actions templates.
+### Ad-Hoc Checks vs `otto-formal-verify`
 
-### Expected Proof Gate Output (Route B)
+| Common Weak Verification | With `otto-formal-verify` |
+| --- | --- |
+| 3 hand-picked unit tests on a 4-dimension timeout policy. | **Route A (Sweep Grid):** enumerates every `±1` threshold bucket against a doc-transcribed oracle twice (idempotency) + 3 realism anchors. |
+| A TLA+ spec runs and exits `0`, with no proof the invariants can catch a fault. | **Route B (Bounded TLA+):** enforces `Baseline` Exit `0` (`0 states left`) + `FaultSafety` Exit `12` + `FaultLiveness` Exit `13`, rejecting parser errors or green mutants. |
+| "Manual test passed — here is a screenshot." | **Route C (Isolated Receipt):** runs temp DB + loopback `port 0` through real UI/API, saving `receipt.json` with before/after SHA-256 (`inputStable`) and full traces. |
 
-A valid Bounded TLA+ runner never treats a parser error, timeout, or green mutant as a pass:
+### Required Proof Gate Matrix (Route B)
 
 | Config | Required Exit | Required Evidence | Meaning |
 | --- | :---: | --- | --- |
-| `Model.cfg` | `0` | `0 states left on queue`, safety & liveness pass | Finite bounded design holds |
+| `Model.cfg` | `0` | `0 states left on queue`, safety &amp; liveness pass | Finite bounded design holds across all reachable states |
 | `FaultSafety.cfg` | `12` | Named invariant violation + `State 1:` trace | Proves model catches safety ordering bugs (e.g., ack before persist) |
-| `FaultLiveness.cfg` | `13` | Named temporal violation + `State 1:` trace | Proves model catches livelocks (e.g., poison-message retry loops) |
+| `FaultLiveness.cfg` | `13` | Named temporal violation + `State 1:` trace | Proves model catches livelocks (e.g., poison-message retry cycles) |
 
 ## Three Verification Routes
 
@@ -48,25 +70,28 @@ A valid Bounded TLA+ runner never treats a parser error, timeout, or green mutan
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/en/routes-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="./assets/readme/en/routes-light.svg">
-    <img src="./assets/readme/en/routes-light.svg" width="100%" alt="Three verification routes in otto-formal-verify: Route A Sweep Grid, Route B Bounded TLA+ with negative controls, Route C Isolated Receipt, all feeding a shared code regression loop">
+    <img src="./assets/readme/en/routes-light.svg" width="100%" alt="Three verification routes: Route A Sweep Grid for single-step policies, focal Route B Bounded TLA+ with negative controls for concurrent protocols, and Route C Isolated Receipt for end-to-end flows">
   </picture>
 </p>
 
-| Route | Use When | Deliverable | Template |
+| Route | Use When | Core Deliverable | Template |
 | --- | --- | --- | --- |
-| **Route A: Sweep Grid** | Pure single-step decision over finite states & thresholds (reaping, quotas, permissions, routing) | Exhaustive test over `±1` threshold buckets, contract-derived oracle run twice for idempotency, plus 2–3 realism anchors | [references/sweep-grid-template.md](./references/sweep-grid-template.md) |
-| **Route B: Bounded TLA+** | Multi-step interleaving, crash/reconnect ordering, idempotent replay, leases, poison-event queues | Finite `.tla` model + passing baseline + 2 failing negative-control `.cfg`s + `Model -> Code -> Regression` map + path-filtered CI | [references/tla-checklist.md](./references/tla-checklist.md) |
-| **Route C: Isolated Receipt** | Critical browser/API/CLI journeys needing auditable proof | Temp DB + loopback `port 0` fixture driving real UI/API, `receipt.json` with before/after input SHA-256 (`inputStable`), retained logs & traces | [SKILL.md](./SKILL.md) |
+| **Route A: Sweep Grid** | Single-step decision over finite states &amp; thresholds (reaping, quotas, permissions, routing) | Exhaustive `±1` bucket test, doc-contract oracle run twice for idempotency, + 2–3 realism anchors | [references/sweep-grid-template.md](./references/sweep-grid-template.md) |
+| **Route B: Bounded TLA+** | Multi-step interleaving, crash/reconnect ordering, idempotent replay, leases, poison queues | Small finite `.tla` + 1 baseline &amp; 2 negative-control `.cfg`s + `Model -> Code -> Regression` map + path CI | [references/tla-checklist.md](./references/tla-checklist.md) |
+| **Route C: Isolated Receipt** | Critical browser/API/CLI flows needing auditable proof | Temp DB + loopback `port 0`, real UI/API actions, `receipt.json` (`inputStable`), retained logs &amp; traces | [SKILL.md](./SKILL.md) |
 
 ## Non-Negotiable Rules
 
-1. **State proof bounds honestly:** Bounded TLC checks a finite design model, not full source refinement; a Sweep Grid verifies single-step decision structure, not cross-step races; an isolated fixture does not replace live production acceptance. Every verification doc lists both covered and uncovered layers.
-2. **Zero fake greens:** Never shrink bounds, drop invariants, strengthen fairness, weaken contract oracles, or silently retry flaky runs to force green. Intentional policy changes require separate review across contract, model/oracle, and code.
-3. **Close every counterexample in real code:** Keep the raw trace, locate the first invalid transition, map it to source, write a failing fault-injection test, fix the bug, and re-run both code anchors and positive/negative model checks.
+> [!IMPORTANT]
+> **Zero fake greens &amp; honest proof bounds.** Never shrink model bounds, drop invariants, strengthen fairness, weaken contract oracles, or silently retry flaky runs to force green. Every verification doc must declare both covered behavior and excluded layers (finite TLC is a bounded design check, not a full source refinement proof).
+
+1. **State proof bounds honestly:** Bounded TLC checks a finite design model; Sweep Grids verify single-step decision structure; isolated fixtures do not replace live production acceptance.
+2. **Keep policy changes separate from bug fixes:** Intentional contract edits require independent review across spec comments, model/oracle, and source together.
+3. **Close every counterexample in real code:** Preserve the raw trace -> locate the first invalid transition -> map to source -> add a failing fault-injection test -> fix -> re-run code anchors and positive/negative model checks.
 
 ## Quick Start
 
-**Requirements:** Any repository with high-risk state, policy, or protocol code. **No extra configuration or API keys are required.** Route A uses your existing test runner; Route B requires Java 17+ (or the portable Windows x64 JRE setup described in [references/toolchain-and-ci.md](./references/toolchain-and-ci.md)) and `tla2tools.jar`.
+**Requirements:** Any repository with high-risk state, policy, or protocol code. **No extra configuration or API keys are required.** Route A reuses your existing test runner; Route B requires Java 17+ (or the portable Windows x64 JRE setup in [references/toolchain-and-ci.md](./references/toolchain-and-ci.md)) and `tla2tools.jar`.
 
 ### 1. Install the skill
 
@@ -76,13 +101,13 @@ A valid Bounded TLA+ runner never treats a parser error, timeout, or green mutan
 Please install this skill: https://github.com/Isaac-ingrid/otto-formal-verify
 ```
 
-**Option B — Install via CLI** (optional installer; requires Node.js only for `npx`, not for running this skill):
+**Option B — Install via CLI** (optional installer; `npx` requires Node.js, the skill itself does not):
 
 ```bash
 npx skills add Isaac-ingrid/otto-formal-verify
 ```
 
-**Option C — Manual clone** into your repository's `.agents/skills/` directory:
+**Option C — Manual clone** into `.agents/skills/`:
 
 ```bash
 git clone https://github.com/Isaac-ingrid/otto-formal-verify.git .agents/skills/otto-formal-verify
@@ -98,63 +123,51 @@ Decide whether Route A (Sweep Grid) or Route B (Bounded TLA+) fits,
 state explicit scope and exclusions, and scaffold the model/test plan with negative controls.
 ```
 
-**Done when:** the agent outputs a clear route choice with explicit assumptions/non-goals, plus either a runnable Sweep Grid test specification or a bounded `.tla` design with 1 baseline config, 2 negative-control configs, and a `Model -> Code -> Regression` table.
+**Done when:** the agent outputs a route decision with explicit assumptions and exclusions, plus either a runnable Sweep Grid spec or a bounded `.tla` design with 1 baseline config, 2 failing negative-control configs, and a `Model -> Code -> Regression` table.
+
+> [!TIP]
+> For routine daily diffs and PRs, start with the companion [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review) skill—it automatically probes for `formal/*.tla` and `verify-*` assets and escalates here when a protocol change lacks proof.
 
 ## Examples
 
-### Build a Sweep Grid for a timeout/reaping policy
-
-```text
-Use otto-formal-verify (Route A) to design an exhaustive Sweep Grid for sweepWorkers().
-Bucket every threshold at +/-1 minute, transcribe the oracle strictly from our spec doc
-(not the code's if/else branches), run each cell twice to verify idempotency, and add 3 realism anchors.
-```
-
-### Model durable persist-before-ack delivery with TLA+
-
-```text
-Use otto-formal-verify (Route B) to model our outbox replay and cumulative ack protocol.
-Keep bounds small so TLC finishes in seconds, include ack-before-persist (Exit 12) and
-poison-payload (Exit 13) negative controls, and wire a SHA-256 pinned runner + path-filtered CI workflow.
-```
-
-### Build a tamper-evident E2E evidence runner
-
-```text
-Use otto-formal-verify (Route C) to wrap our checkout smoke flow in an isolated loopback fixture.
-Emit receipt.json with before/after SHA-256 input hashes (inputStable) and retain logs, state JSON, and traces on failure.
-```
-
-## Boundaries, Privacy & Data
-
-- **No extra keys & offline-first execution:** This skill is pure design guidance and templates; it sends zero repository data to third-party services. Network access happens only if you adopt the optional Route B `setup-tla` script and explicitly run it to download SHA-256 verified open-source binaries (`tla2tools.jar` / Temurin JRE) from GitHub Releases; model checking itself runs offline.
-- **Platform & host compatibility:** Host-neutral (requires no subagents or proprietary tools). The TLA+ runner and portable JRE layout are verified on Windows; macOS and Linux rely on standard `JAVA_HOME` and are pending live verification.
-- **Not for routine CRUD or daily diff reviews:** Use [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review) for standard code review; invoke `otto-formal-verify` only when combinatorial policies, concurrency/recovery protocols, or high-stakes end-to-end proof justify dedicated verification.
-- **No refinement proofs claimed:** Finite TLC exploration catches protocol design flaws within bounded states and explicit fairness assumptions; it does not mathematically prove unbounded streams or arbitrary language-runtime interleavings.
-- **Project-specific skills stay in target repos:** Use this global skill to design verification harnesses, then place repo-specific runners (e.g., `.agents/skills/verify-<app>/SKILL.md`) inside each target repository so they version alongside its routes and schemas.
+- **Route A (Sweep Grid for a timeout/reaping policy):** `Use otto-formal-verify (Route A) on sweepWorkers(). Bucket thresholds at +/-1 minute, transcribe the oracle from our spec doc (not the code's if/else), run each cell twice for idempotency, and add 3 realism anchors.`
+- **Route B (Bounded TLA+ for persist-before-ack delivery):** `Use otto-formal-verify (Route B) to model outbox replay and cumulative ack. Keep bounds small for second-scale TLC, add ack-before-persist (Exit 12) and poison-payload (Exit 13) controls, and wire a SHA-256 pinned runner + path-filtered CI.`
+- **Route C (Tamper-evident E2E evidence):** `Use otto-formal-verify (Route C) to wrap our checkout flow in an isolated loopback fixture that emits receipt.json (inputStable) and retains logs, state JSON, and traces on failure.`
 
 <details>
-<summary><strong>Cross-platform TLA+ toolchain &amp; path-filtered CI overview</strong></summary>
+<summary><strong>Cross-platform TLA+ toolchain &amp; path-filtered CI layout</strong></summary>
 
-`references/toolchain-and-ci.md` documents a self-contained layout that avoids global Java/PATH modifications:
+[references/toolchain-and-ci.md](./references/toolchain-and-ci.md) details a zero-global-pollution layout:
 
 - `scripts/verification/toolchain.json` pins release URLs and SHA-256 checksums for `tla2tools.jar` and a portable Windows x64 Temurin 17 JRE (fails closed on hash mismatch).
-- `scripts/verification/setup-tla.mjs` performs explicit downloads only; `run-tla.mjs` runs completely offline.
-- Each run copies exact `.tla` / `.cfg` snapshots into `.verification/evidence/formal-<uuid>/`, deletes disposable TLC `-metadir` scratch in `finally`, and records `inputStable` in `summary.json`.
-- `.github/workflows/formal-verification.yml` triggers only when `formal/**`, verification scripts, or mapped protocol files change.
+- `scripts/verification/setup-tla.mjs` handles explicit downloads only; `run-tla.mjs` runs strictly offline.
+- Each run writes exact `.tla` / `.cfg` snapshots, logs, counterexample traces, and `summary.json` (`inputStable`) into `.verification/evidence/formal-<uuid>/`, deleting only disposable TLC `-metadir` scratch in `finally`.
+- `.github/workflows/formal-verification.yml` triggers only when `formal/**`, verification scripts, or mapped protocol source files change.
 
 </details>
 
+## Boundaries, Privacy & Data
+
+- **No extra keys & offline-first execution:** Pure design methodology and templates; sends zero repository data to third-party services. Network access occurs only if you adopt the optional Route B `setup-tla` script and explicitly run it to fetch SHA-256 verified open-source binaries (`tla2tools.jar` / Temurin JRE) from GitHub Releases; model checking itself runs offline.
+- **Platform & host compatibility:** Host-neutral (requires no subagents or proprietary tools). The TLA+ runner and portable JRE layout are verified on Windows; macOS and Linux rely on standard `JAVA_HOME` and are pending live verification.
+- **Not for routine CRUD or daily diff reviews:** Use [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review) for standard code review; invoke `otto-formal-verify` when combinatorial policies, concurrency/recovery protocols, or high-stakes E2E proof justify dedicated verification.
+- **Project-specific runners stay in target repos:** Keep repo-specific routes and schemas inside each target repo's `.agents/skills/verify-<app>/SKILL.md` rather than in global skills.
+
 ## Repository Layout
 
-| Path | Role |
-| --- | --- |
-| [SKILL.md](./SKILL.md) | Primary agent instructions: three-route decision table, three red lines, completion criteria |
-| [references/sweep-grid-template.md](./references/sweep-grid-template.md) | Route A blueprint: `±1` bucketing, contract oracle, idempotency pass, realism anchors, failure table |
-| [references/tla-checklist.md](./references/tla-checklist.md) | Route B checklist: finite bounds, 3 required `.cfg` files, `Model -> Code -> Regression` loop |
-| [references/toolchain-and-ci.md](./references/toolchain-and-ci.md) | SHA-256 pinned toolchain, Windows portable JRE setup, evidence runner, and path-filtered CI YAML |
+```text
+otto-formal-verify/
+├── SKILL.md                         # Three-route decision matrix, three red lines & completion criteria
+├── README.md                        # English homepage
+├── README.zh-CN.md                  # Chinese homepage
+├── LICENSE                          # MIT License
+├── assets/readme/                   # Adaptive Light/Dark pure SVGs (en & zh-CN)
+└── references/
+    ├── sweep-grid-template.md       # Route A: ±1 buckets, contract oracle, 2x run & realism anchors
+    ├── tla-checklist.md             # Route B: finite bounds, 3 required .cfgs & regression loop
+    └── toolchain-and-ci.md          # SHA-256 pinned toolchain, portable JRE & path-filtered CI YAML
+```
 
-## Companion Skill & License
+## License
 
-- Companion daily review entry point: [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review)
-- License: [MIT](./LICENSE)
+Released under the [MIT License](./LICENSE). Companion daily review skill: [otto-code-review](https://github.com/Isaac-ingrid/otto-code-review).

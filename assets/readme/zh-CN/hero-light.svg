@@ -1,40 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="t-fhero d-fhero">
-  <title id="t-fhero">otto-formal-verify — 面向高风险状态机与并发协议的通用验证设计 Skill</title>
-  <desc id="d-fhero">按复杂度三路选型：决策空间穷举 Sweep Grid、有界 TLA+ 配双负向对照，以及隔离实证防篡改收据。</desc>
-  <g id="backdrop">
-    <rect x="1" y="1" width="1198" height="408" rx="14" fill="#F6F8FB" stroke="#D8E0EB" stroke-width="1.5"/>
-    <path d="M18 36 L18 18 L36 18 M1164 18 L1182 18 L1182 36 M18 374 L18 392 L36 392 M1164 392 L1182 392 L1182 374" fill="none" stroke="#26467A" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="404" viewBox="0 0 1200 404"
+     role="img" aria-labelledby="ofv-hero-light-title ofv-hero-light-desc">
+  <title id="ofv-hero-light-title">otto-formal-verify — 面向高风险状态机与并发协议的验证设计 Skill</title>
+  <desc id="ofv-hero-light-desc">普鲁士蓝图风亮色首屏：左侧三路选型定位，右侧纯白形式化门禁单展示正向 Exit 0、安全 Exit 12 与活性 Exit 13 双负向对照以及源码回归锚点。</desc>
+
+  <!-- Subtle ivory technical canvas -->
+  <rect x="1" y="1" width="1198" height="402" rx="22" fill="#F7F7F5" stroke="#DFDFE4" stroke-width="1.5"/>
+
+  <!-- Architectural hairlines on left column -->
+  <line x1="54" y1="74" x2="546" y2="74" stroke="#E6E7EC" stroke-width="1"/>
+  <line x1="54" y1="312" x2="546" y2="312" stroke="#E6E7EC" stroke-width="1"/>
+
+  <!-- Left: Technical Editorial Copy -->
+  <g id="hero-copy" transform="translate(54 44)">
+    <text x="0" y="12" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.1">穷举格  |  有界 TLA+  |  防篡改收据</text>
+
+    <text x="0" y="96" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.4">otto-formal-verify</text>
+
+    <text x="0" y="150" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">按真实故障形态选最轻充分检查，</text>
+    <text x="0" y="184" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">杜绝永远绿灯的空壳模型。</text>
+
+    <text x="0" y="232" fill="#676F82" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">纯策略走 Sweep Grid 零漂移穷举；并发与崩溃恢复走</text>
+    <text x="0" y="258" fill="#676F82" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">有界 TLA+ 配强制双负向对照，全部落回源码回归。</text>
+
+    <!-- Restrained monochrome stamp + inline route strip -->
+    <g transform="translate(0 286)">
+      <rect x="0" y="0" width="118" height="32" rx="16" fill="#131620"/>
+      <text x="59" y="21" text-anchor="middle" fill="#F7F7F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">3 条路线</text>
+      <text x="136" y="22" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">穷举格  |  TLA+  |  隔离收据</text>
+    </g>
   </g>
-  <g id="identity-copy">
-    <text x="50" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#26467A">AGENT SKILL / 高风险验证方法论</text>
-    <text x="50" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#0F172A">otto-formal-verify</text>
-    <text x="50" y="172" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="500" fill="#0F172A">给状态机与并发协议落地可证伪的检查体系。</text>
-    <text x="50" y="204" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#475569">不滥用 TLA+，用最轻的正确层拦住真故障。</text>
-    <line x1="50" y1="234" x2="514" y2="234" stroke="#D8E0EB" stroke-width="1.2"/>
-    <text x="50" y="272" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">A  决策空间穷举 Sweep Grid（零模型漂移）</text>
-    <text x="50" y="310" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">B  有界 TLA+ + 必配双负向对照（防假绿灯）</text>
-    <text x="50" y="348" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">C  隔离端到端夹具 + SHA-256 防篡改收据</text>
-  </g>
-  <g id="focal-proof-gate">
-    <rect x="536" y="34" width="620" height="342" rx="12" fill="#FFFFFF" stroke="#D8E0EB" stroke-width="1.5"/>
-    <rect x="536" y="34" width="620" height="46" rx="12" fill="#EEF2F8"/>
-    <rect x="536" y="66" width="620" height="14" fill="#EEF2F8"/>
-    <line x1="536" y1="80" x2="1156" y2="80" stroke="#D8E0EB" stroke-width="1"/>
-    <text x="558" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#26467A">形式化门禁 / 强制正负对照验收</text>
 
-    <rect x="556" y="94" width="580" height="36" rx="6" fill="#E6F6F4"/>
-    <text x="572" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#0F766E">通过  Baseline.cfg  Exit 0   队列清空</text>
+  <!-- Right: Single Elevated Pure-White Proof Gate Sheet -->
+  <g id="hero-proof" transform="translate(586 30)">
+    <rect x="0" y="0" width="562" height="344" rx="16" fill="#FFFFFF" stroke="#2B4270" stroke-width="1.5"/>
 
-    <rect x="556" y="140" width="580" height="36" rx="6" fill="#FEF3E2"/>
-    <text x="572" y="165" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#B45309">通过  FaultSafety   Exit 12  安全反例</text>
+    <!-- Minimal blueprint state-axis ticks on top edge -->
+    <line x1="120" y1="-8" x2="120" y2="0" stroke="#2B4270" stroke-width="1.5"/>
+    <line x1="281" y1="-8" x2="281" y2="0" stroke="#2B4270" stroke-width="1.5"/>
+    <line x1="442" y1="-8" x2="442" y2="0" stroke="#2B4270" stroke-width="1.5"/>
 
-    <rect x="556" y="186" width="580" height="36" rx="6" fill="#FEF3E2"/>
-    <text x="572" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#B45309">通过  FaultLive     Exit 13  活性反例</text>
+    <!-- Sheet header -->
+    <text x="26" y="34" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.8">形式化门禁  |  强制双负向对照</text>
+    <rect x="432" y="14" width="106" height="28" rx="14" fill="#131620"/>
+    <text x="485" y="33" text-anchor="middle" fill="#F7F7F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">有限界</text>
+    <line x1="0" y1="54" x2="562" y2="54" stroke="#E6E7EC" stroke-width="1"/>
 
-    <line x1="556" y1="238" x2="1136" y2="238" stroke="#D8E0EB" stroke-width="1.2"/>
-    <text x="556" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#26467A">反例 -&gt; 源码故障注入回归闭环</text>
-    <text x="556" y="300" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">1. 保留原始 Trace，定位首个非法迁移</text>
-    <text x="556" y="328" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#475569">2. 对照 Model-&gt;Code 映射表定位源码</text>
-    <text x="556" y="356" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#475569">3. 先补必红故障单测，修复后双层复验</text>
+    <!-- Section 01: Required Positive + Negative Controls -->
+    <text x="26" y="82" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">01  必达 TLC 退出码矩阵</text>
+
+    <!-- Soft Prussian wash ONLY on baseline pass row; mutants sit clean on white -->
+    <rect x="26" y="96" width="510" height="38" rx="6" fill="#EDF1F8"/>
+    <rect x="26" y="96" width="4" height="38" rx="2" fill="#2B4270"/>
+    <text x="42" y="121" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">Model.cfg（正向基线）</text>
+    <text x="524" y="121" text-anchor="end" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 0 · 队列清空</text>
+
+    <line x1="26" y1="146" x2="536" y2="146" stroke="#ECEEF2" stroke-width="1"/>
+    <text x="42" y="172" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">FaultSafety（安全变异）</text>
+    <text x="524" y="172" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 12 · 反例轨迹</text>
+
+    <line x1="26" y1="186" x2="536" y2="186" stroke="#ECEEF2" stroke-width="1"/>
+    <text x="42" y="212" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">FaultLive（活性变异）</text>
+    <text x="524" y="212" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 13 · 活锁轨迹</text>
+
+    <!-- Clean section divider -->
+    <line x1="26" y1="230" x2="536" y2="230" stroke="#E6E7EC" stroke-width="1"/>
+
+    <!-- Section 02: Code Regression Anchor -->
+    <text x="26" y="256" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">02  源码回归与离线锁</text>
+
+    <text x="26" y="290" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">双向锚点</text>
+    <text x="536" y="290" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">模型 -&gt; 源码 -&gt; 故障单测</text>
+
+    <text x="26" y="322" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">工具链</text>
+    <text x="536" y="322" text-anchor="end" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">SHA-256 · 离线运行</text>
   </g>
 </svg>

@@ -1,40 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="410" viewBox="0 0 1200 410" role="img" aria-labelledby="t-fhero d-fhero">
-  <title id="t-fhero">otto-formal-verify — Practical formal and exhaustive verification skill</title>
-  <desc id="d-fhero">Routes high-risk state machines and protocols to Sweep Grids, Bounded TLA+ with negative controls, or tamper-evident isolated receipts.</desc>
-  <g id="backdrop">
-    <rect x="1" y="1" width="1198" height="408" rx="14" fill="#F6F8FB" stroke="#D8E0EB" stroke-width="1.5"/>
-    <path d="M18 36 L18 18 L36 18 M1164 18 L1182 18 L1182 36 M18 374 L18 392 L36 392 M1164 392 L1182 392 L1182 374" fill="none" stroke="#26467A" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="404" viewBox="0 0 1200 404"
+     role="img" aria-labelledby="ofv-hero-light-title ofv-hero-light-desc">
+  <title id="ofv-hero-light-title">otto-formal-verify — Verification design skill for state machines and concurrent protocols</title>
+  <desc id="ofv-hero-light-desc">Prussian editorial hero for otto-formal-verify: crisp technical typography paired with a white proof gate sheet showing baseline Exit 0, mandatory Safety Exit 12 and Liveness Exit 13 negative controls, and code regression anchors.</desc>
+
+  <!-- Subtle ivory technical canvas -->
+  <rect x="1" y="1" width="1198" height="402" rx="22" fill="#F7F7F5" stroke="#DFDFE4" stroke-width="1.5"/>
+
+  <!-- Architectural hairlines on left column -->
+  <line x1="54" y1="74" x2="546" y2="74" stroke="#E6E7EC" stroke-width="1"/>
+  <line x1="54" y1="312" x2="546" y2="312" stroke="#E6E7EC" stroke-width="1"/>
+
+  <!-- Left: Technical Editorial Copy -->
+  <g id="hero-copy" transform="translate(54 44)">
+    <text x="0" y="12" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="1.1">SWEEP GRID  |  BOUNDED TLA+  |  RECEIPT</text>
+
+    <text x="0" y="96" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="750" letter-spacing="-1.4">otto-formal-verify</text>
+
+    <text x="0" y="150" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">Match formal rigor to the real failure mode.</text>
+    <text x="0" y="184" fill="#131620" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="24" font-weight="500">Never ship an always-green model.</text>
+
+    <text x="0" y="232" fill="#676F82" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">Route policies to exhaustive Sweep Grids and protocols</text>
+    <text x="0" y="258" fill="#676F82" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19">to Bounded TLA+ with mandatory failing fault controls.</text>
+
+    <!-- Restrained monochrome stamp + inline route strip -->
+    <g transform="translate(0 286)">
+      <rect x="0" y="0" width="118" height="32" rx="16" fill="#131620"/>
+      <text x="59" y="21" text-anchor="middle" fill="#F7F7F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">3 Routes</text>
+      <text x="136" y="22" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">sweep  |  tla+  |  receipt</text>
+    </g>
   </g>
-  <g id="identity-copy">
-    <text x="50" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#26467A">AGENT SKILL / VERIFICATION DESIGN</text>
-    <text x="50" y="128" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="48" font-weight="700" fill="#0F172A">otto-formal-verify</text>
-    <text x="50" y="172" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="21" font-weight="500" fill="#0F172A">Stop guessing on state machines and protocols.</text>
-    <text x="50" y="204" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="19" fill="#475569">Pick the lightest check that catches real faults.</text>
-    <line x1="50" y1="234" x2="514" y2="234" stroke="#D8E0EB" stroke-width="1.2"/>
-    <text x="50" y="272" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">A  Decision-Space Sweep Grid (0 drift)</text>
-    <text x="50" y="310" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">B  Bounded TLA+ + 2 Negative Controls</text>
-    <text x="50" y="348" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">C  Isolated Journey + SHA-256 Receipt</text>
-  </g>
-  <g id="focal-proof-gate">
-    <rect x="536" y="34" width="620" height="342" rx="12" fill="#FFFFFF" stroke="#D8E0EB" stroke-width="1.5"/>
-    <rect x="536" y="34" width="620" height="46" rx="12" fill="#EEF2F8"/>
-    <rect x="536" y="66" width="620" height="14" fill="#EEF2F8"/>
-    <line x1="536" y1="80" x2="1156" y2="80" stroke="#D8E0EB" stroke-width="1"/>
-    <text x="558" y="64" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#26467A">PROOF GATE / NEGATIVE CONTROLS REQUIRED</text>
 
-    <rect x="556" y="94" width="580" height="36" rx="6" fill="#E6F6F4"/>
-    <text x="572" y="119" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#0F766E">PASS  Baseline.cfg    Exit 0   Queue empty</text>
+  <!-- Right: Single Elevated Pure-White Proof Gate Sheet -->
+  <g id="hero-proof" transform="translate(586 30)">
+    <rect x="0" y="0" width="562" height="344" rx="16" fill="#FFFFFF" stroke="#2B4270" stroke-width="1.5"/>
 
-    <rect x="556" y="140" width="580" height="36" rx="6" fill="#FEF3E2"/>
-    <text x="572" y="165" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#B45309">PASS  FaultSafety     Exit 12  Safety trace</text>
+    <!-- Minimal blueprint state-axis ticks on top edge -->
+    <line x1="120" y1="-8" x2="120" y2="0" stroke="#2B4270" stroke-width="1.5"/>
+    <line x1="281" y1="-8" x2="281" y2="0" stroke="#2B4270" stroke-width="1.5"/>
+    <line x1="442" y1="-8" x2="442" y2="0" stroke="#2B4270" stroke-width="1.5"/>
 
-    <rect x="556" y="186" width="580" height="36" rx="6" fill="#FEF3E2"/>
-    <text x="572" y="211" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="600" fill="#B45309">PASS  FaultLiveness   Exit 13  Liveness trace</text>
+    <!-- Sheet header -->
+    <text x="26" y="34" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" letter-spacing="0.8">PROOF GATE  |  NEGATIVE CONTROLS</text>
+    <rect x="432" y="14" width="106" height="28" rx="14" fill="#131620"/>
+    <text x="485" y="33" text-anchor="middle" fill="#F7F7F5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700">BOUNDED</text>
+    <line x1="0" y1="54" x2="562" y2="54" stroke="#E6E7EC" stroke-width="1"/>
 
-    <line x1="556" y1="238" x2="1136" y2="238" stroke="#D8E0EB" stroke-width="1.2"/>
-    <text x="556" y="268" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="18" font-weight="700" fill="#26467A">COUNTEREXAMPLE -&gt; CODE REGRESSION</text>
-    <text x="556" y="300" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#0F172A">1. Keep raw trace &amp; locate first invalid step</text>
-    <text x="556" y="328" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#475569">2. Map to source via formal/README.md</text>
-    <text x="556" y="356" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#475569">3. Write failing fault test, fix, re-verify</text>
+    <!-- Section 01: Required Positive + Negative Controls -->
+    <text x="26" y="82" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">01  REQUIRED TLC EXIT MATRIX</text>
+
+    <!-- Soft Prussian wash ONLY on baseline pass row; mutants sit clean on white -->
+    <rect x="26" y="96" width="510" height="38" rx="6" fill="#EDF1F8"/>
+    <rect x="26" y="96" width="4" height="38" rx="2" fill="#2B4270"/>
+    <text x="42" y="121" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="600">Model.cfg  (baseline)</text>
+    <text x="524" y="121" text-anchor="end" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 0 · 0 left</text>
+
+    <line x1="26" y1="146" x2="536" y2="146" stroke="#ECEEF2" stroke-width="1"/>
+    <text x="42" y="172" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">FaultSafety.cfg  (mutant)</text>
+    <text x="524" y="172" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 12 · trace</text>
+
+    <line x1="26" y1="186" x2="536" y2="186" stroke="#ECEEF2" stroke-width="1"/>
+    <text x="42" y="212" fill="#383E4C" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">FaultLiveness.cfg  (mutant)</text>
+    <text x="524" y="212" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Exit 13 · trace</text>
+
+    <!-- Clean section divider -->
+    <line x1="26" y1="230" x2="536" y2="230" stroke="#E6E7EC" stroke-width="1"/>
+
+    <!-- Section 02: Code Regression Anchor -->
+    <text x="26" y="256" fill="#676F82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="600">02  CODE REGRESSION ANCHOR</text>
+
+    <text x="26" y="290" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">Mapping</text>
+    <text x="536" y="290" text-anchor="end" fill="#131620" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">Model -&gt; Source -&gt; Test</text>
+
+    <text x="26" y="322" fill="#383E4C" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="18">Toolchain</text>
+    <text x="536" y="322" text-anchor="end" fill="#2B4270" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17" font-weight="700">SHA-256 · offline TLC</text>
   </g>
 </svg>
